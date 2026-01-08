@@ -4,3 +4,6 @@ Browser : Chrome , Edge
 
 MockUps : https://excalidraw.com/
 
+PONER EN PRODUCCION(hosting): https://app.netlify.com/
+
+Herramienta para compartir codigo: https://github.com/
