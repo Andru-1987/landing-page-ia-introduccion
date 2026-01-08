@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anderson Michel - DevOps & IA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border: 3px solid #2196F3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            color: #2196F3;
+            background: rgba(33, 150, 243, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            background: rgba(33, 150, 243, 0.15);
+            transform: scale(1.05);
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            padding: 20px 40px;
+            border: 2px solid #2196F3;
+            border-radius: 50px;
+            background: rgba(33, 150, 243, 0.05);
+        }
+
+        nav a {
+            color: #2196F3;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #64B5F6;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #2196F3;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Slider Section */
+        .slider-section {
+            border: 2px solid #2196F3;
+            border-radius: 30px;
+            padding: 80px 60px;
+            margin-bottom: 60px;
+            background: rgba(33, 150, 243, 0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            position: relative;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-content {
+            text-align: center;
+        }
+
+        .slide-image {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            border-radius: 20px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            box-shadow: 0 10px 30px rgba(33, 150, 243, 0.3);
+        }
+
+        .slider-text {
+            font-size: 28px;
+            color: #2196F3;
+            margin-top: 20px;
+            font-weight: 300;
+        }
+
+        .slider-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(33, 150, 243, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background: #2196F3;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* About Section */
+        .about-section {
+            border: 2px solid #2196F3;
+            border-radius: 30px;
+            padding: 60px;
+            background: rgba(33, 150, 243, 0.03);
+        }
+
+        .intro-text {
+            margin-bottom: 30px;
+        }
+
+        .intro-text h1 {
+            font-size: 42px;
+            color: #2196F3;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .intro-text h2 {
+            font-size: 28px;
+            color: #64B5F6;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .description {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #e0e0e0;
+            max-width: 800px;
+        }
+
+        .skills {
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-tag {
+            padding: 12px 24px;
+            background: rgba(33, 150, 243, 0.1);
+            border: 1px solid #2196F3;
+            border-radius: 25px;
+            color: #2196F3;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(33, 150, 243, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px 30px;
+            }
+
+            .slider-section, .about-section {
+                padding: 40px 30px;
+            }
+
+            .intro-text h1 {
+                font-size: 32px;
+            }
+
+            .intro-text h2 {
+                font-size: 22px;
+            }
+
+            .slider-container {
+                height: 250px;
+            }
+
+            .slide-image {
+                width: 150px;
+                height: 150px;
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">AMOT</div>
+            <nav>
+                <a href="#sobre-mi">Sobre mí</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </header>
+
+        <section class="slider-section">
+            <div class="slider-container">
+                <div class="slide active">
+                    <div class="slide-content">
+                        <div class="slide-image">⚙️</div>
+                        <div class="slider-text">Ingeniería Mecánica</div>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="slide-content">
+                        <div class="slide-image">🚀</div>
+                        <div class="slider-text">DevOps Engineering</div>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="slide-content">
+                        <div class="slide-image">🤖</div>
+                        <div class="slider-text">Inteligencia Artificial</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-nav">
+                <span class="slider-dot active" data-slide="0"></span>
+                <span class="slider-dot" data-slide="1"></span>
+                <span class="slider-dot" data-slide="2"></span>
+            </div>
+        </section>
+
+        <section class="about-section" id="sobre-mi">
+            <div class="intro-text">
+                <h1>Hola, soy Anderson.</h1>
+                <h2>Ex Ing Mecánico, hoy DevOps orientado a IA</h2>
+            </div>
+            
+            <div class="description">
+                <p>Soy <strong>Anderson Michel Ocaña Torres de Vega</strong>, un profesional con formación en Ingeniería Mecánica que ha evolucionado hacia el mundo de la tecnología. Actualmente me especializo en DevOps con un enfoque particular en Inteligencia Artificial, combinando mi conocimiento técnico de ingeniería con las últimas tecnologías de automatización y machine learning.</p>
+                <br>
+                <p>Mi transición desde la ingeniería tradicional hacia el desarrollo de software y la infraestructura cloud me ha permitido tener una perspectiva única para resolver problemas complejos, implementar soluciones escalables y optimizar procesos mediante la automatización inteligente.</p>
+            </div>
+
+            <div class="skills">
+                <span class="skill-tag">DevOps</span>
+                <span class="skill-tag">Inteligencia Artificial</span>
+                <span class="skill-tag">Cloud Computing</span>
+                <span class="skill-tag">Automatización</span>
+                <span class="skill-tag">CI/CD</span>
+                <span class="skill-tag">Machine Learning</span>
+                <span class="skill-tag">Ingeniería</span>
+                <span class="skill-tag">Python</span>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Slider functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (n + totalSlides) % totalSlides;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        // Auto advance slider
+        setInterval(nextSlide, 4000);
+
+        // Dot navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+-- PROMPT CON DEEPSEEK
+ROL: Soy un usuario que estoy aprendiendo a hacer mi primera pagina web
+CONTEXTO:
+    La pagina web que quiero crear va a ser una Landing Page que muestre Mi Persona.
+    Va a reflejar mi CV.
+    Tene en cuenta que soy Ingenierio Mecanico y trabajo en IT
+    Me llamo Anderson Michel Ocaña Torres de Vega
+TAREA: 
+    Hacer mi primera pagina web solo con html, css y  javascript
+
+
+
+
+-- PROMPT CON CLAUDE
+ROL: Soy un usuario que estoy aprendiendo a hacer mi primera pagina web
+CONTEXTO:
+    La pagina web que quiero crear va a ser una Landing Page que muestre Mi Persona.
+    Va a reflejar mi CV.
+    Tene en cuenta que soy Ingenierio Mecanico y trabajo en IT
+    Me llamo Anderson Michel Ocaña Torres de Vega
+    Las imagenes pueden ser generadas de manera ilustrativa
+TAREA: 
+    - Usar como referencia la imagen(caputara de pantalla) que te he pasado previamente
+    - Hacer mi pagina web solo con html, css y  javascript
+    - Hacerla sencilla y elegante.
+    - Colores de marca: azul y negro
+    - Crear el logo con mis iniciales
+
+
+
+-- PROMPT LOVABLE
+
+    La pagina web que quiero crear va a ser una Landing Page que muestre Mi Persona.
+    Va a reflejar mi CV.
+    Tene en cuenta que soy Ingenierio Mecanico y trabajo en IT
+    Me llamo Anderson Michel Ocaña Torres de Vega
+    Las imagenes pueden ser generadas de manera ilustrativa
+
+TAREA: 
+    - Usar como referencia toma el archivo html que te estoy anexando.
+    - Hacer mi pagina web solo con html, css y  javascript.
+    - NO usar frameworks de frontend.
+    - Hacerla sencilla y elegante.
+    - Colores de marca: azul y negro.
+    - Crear el logo con mis iniciales.
+    - Agregar un formulario de contacto funcional
